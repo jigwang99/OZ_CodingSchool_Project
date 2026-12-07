@@ -293,6 +293,7 @@ namespace AutoBattler.Presentation.Battle
             ItemEffectKind.RandomStartStat=>$"전투 시작 시 최대 체력 +{effect.Value:0.##} 또는 공격 속도 +{Percent(effect.SecondaryValue)} 중 하나 무작위 적용",
             ItemEffectKind.Omnivamp=>$"모든 피해 흡혈 {Percent(effect.Value)}",
             ItemEffectKind.AdjacentPeriodicHeal=>$"{effect.Seconds:0.#}초마다 자신과 인접 아군 중 부상 유닛 1기를 무작위로 골라 최대 체력의 {Percent(effect.Value)} 회복",
+            ItemEffectKind.AdjacentPeriodicMana=>$"{effect.Seconds:0.#}초마다 자신을 제외한 주변 1칸 아군 모두의 MP {effect.Value:0.##} 회복",
             ItemEffectKind.AttackSpeedStacks=>$"기본 공격 적중 시 공격 속도 +{Percent(effect.Value)} (최대 {effect.MaxStacks}중첩)",
             ItemEffectKind.AttackStacks=>$"기본 공격 적중 시 공격력 +{effect.Value:0.##} (최대 {effect.MaxStacks}중첩)",
             ItemEffectKind.SkillCritical=>$"스킬 피해에 치명타 적용, 치명타 확률 +{Percent(effect.Value)}p",

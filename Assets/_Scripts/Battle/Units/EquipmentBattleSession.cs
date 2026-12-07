@@ -220,7 +220,23 @@ namespace AutoBattler.Battle.Units
                 if (!CanApply) return;
                 foreach (ActiveItem item in items)
                 {
-                    if (item.Effect.Kind != ItemEffectKind.AdjacentPeriodicHeal || now < item.NextTick) continue;
+                    if (now < item.NextTick) continue;
+                    if (item.Effect.Kind == ItemEffectKind.AdjacentPeriodicMana)
+                    {
+                        item.NextTick = now + item.Effect.Seconds;
+                        bool restored = false;
+                        foreach (CombatUnitReference candidate in roster)
+                        {
+                            if (!IsAdjacentAlly(candidate)) continue;
+                            Unit ally = candidate.Unit;
+                            int previousMana = ally.Mana.Current;
+                            ally.Mana.Add(Mathf.RoundToInt(item.Effect.Value));
+                            restored |= ally.Mana.Current > previousMana;
+                        }
+                        if (restored) unit.Equipment.NotifyEffectActivated(item.Id);
+                        continue;
+                    }
+                    if (item.Effect.Kind != ItemEffectKind.AdjacentPeriodicHeal) continue;
                     item.NextTick = now + item.Effect.Seconds;
                     Unit target = ChooseHealTarget();
                     if (target != null)
@@ -244,7 +260,7 @@ namespace AutoBattler.Battle.Units
 
             private bool IsAdjacentAlly(CombatUnitReference candidate)
             {
-                if (!candidate.IsAlive || candidate.Team != unit.Team || candidate.Unit == unit) return false;
+                if (!candidate.IsAlive || candidate.Team != unit.Team || candidate.Unit == unit || !candidate.Unit.IsInCombat) return false;
                 HexCoord? from = unit.CurrentCell;
                 HexCoord? to = candidate.Unit.CurrentCell;
                 return from.HasValue && to.HasValue && from.Value.DistanceTo(to.Value) == 1;
