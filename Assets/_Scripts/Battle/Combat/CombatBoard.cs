@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using AutoBattler.Battle.Grid;
 
 namespace AutoBattler.Battle.Combat
@@ -34,14 +34,22 @@ namespace AutoBattler.Battle.Combat
         }
         private bool TryReserveDestination(int id,HexCoord from,HexCoord to)
         {
-            if(!occupants.TryGetValue(from,out int owner) || owner!=id || !IsFree(to,id)) return false;
-            reservations[to]=id; Revision++; return true;
+            if(!occupants.TryGetValue(from,out int owner) || owner!=id || !IsFree(to,id)) 
+                return false;
+            reservations[to]=id; 
+            Revision++; 
+            return true;
         }
         public bool TryArrive(int id,HexCoord from,HexCoord to)
         {
             if(!reservations.TryGetValue(to,out int owner) || owner!=id
-                || !occupants.TryGetValue(from,out int current) || current!=id) return false;
-            occupants.Remove(from); reservations.Remove(to); occupants[to]=id; Revision++; return true;
+                || !occupants.TryGetValue(from,out int current) || current!=id) 
+                return false;
+            occupants.Remove(from); 
+            reservations.Remove(to); 
+            occupants[to]=id;
+            Revision++; 
+            return true;
         }
         public void Release(int id)
         {

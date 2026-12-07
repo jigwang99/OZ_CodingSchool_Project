@@ -4,7 +4,7 @@ namespace AutoBattler.Data.Items
     {
         None, BonusArmor, AdjacentStartShield, AttackAndArmorStacks, ArmorShred, LowHealthShield,
         BonusHealth, RandomStartStat, Omnivamp, AdjacentPeriodicHeal, AttackSpeedStacks,
-        AttackStacks, SkillCritical, ManaOnHit, FirstCastMana
+        AttackStacks, SkillCritical, ManaOnHit, FirstCastMana, AdjacentPeriodicMana
     }
 
     public readonly struct ItemCombatEffect
@@ -38,6 +38,7 @@ namespace AutoBattler.Data.Items
             6109 => new(ItemEffectKind.AdjacentPeriodicHeal, .08f, seconds: 5f),
             6110 => new(ItemEffectKind.AttackSpeedStacks, .015f, maxStacks: 10),
             6111 => new(ItemEffectKind.AttackStacks, 2f, maxStacks: 10),
+            6112 => new(ItemEffectKind.AdjacentPeriodicMana, 10f, seconds: 4f),
             6113 => new(ItemEffectKind.SkillCritical, .15f),
             6114 => new(ItemEffectKind.ManaOnHit, 3f),
             6115 => new(ItemEffectKind.FirstCastMana, 70f),
